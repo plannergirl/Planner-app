@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Planner — Free PWA</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">Planner — Free</div>
+    <div class="coins" id="coinDisplay">Coins: 0</div>
+  </header>
+
+  <nav class="tabbar">
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="habit">Habits</button>
+    <button data-tab="mood">Mood</button>
+    <button data-tab="journal">Journal</button>
+    <button data-tab="shop">Shop</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main id="main">
+    <section id="home" class="page active">
+      <h2>Welcome</h2>
+      <p class="muted">Your free planner — dark vibes. Everything is free.</p>
+      <div class="card">
+        <button id="completeTaskBtn">Complete Task (+5 coins)</button>
+        <button id="openCardBtn">Use Fake Card (swipe)</button>
+      </div>
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <button onclick="showTab('habit')">Add Habit</button>
+        <button onclick="showTab('journal')">New Journal</button>
+        <button onclick="requestNotificationPermission()">Enable Reminders</button>
+      </div>
+    </section>
+
+    <section id="habit" class="page">
+      <h2>Habit Tracker</h2>
+      <div class="card">
+        <input id="habitInput" placeholder="New habit (e.g., read 20 min)">
+        <div class="row"><button id="addHabitBtn">Add</button></div>
+        <ul id="habitList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="mood" class="page">
+      <h2>Mood Tracker</h2>
+      <div class="card">
+        <select id="moodSelect">
+          <option value="😊">😊 Happy</option>
+          <option value="😐">😐 Neutral</option>
+          <option value="😢">😢 Sad</option>
+          <option value="😡">😡 Angry</option>
+          <option value="😱">😱 Excited</option>
+        </select>
+        <button id="logMoodBtn">Log Mood</button>
+        <ul id="moodList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="journal" class="page">
+      <h2>Journal</h2>
+      <div class="card">
+        <textarea id="journalInput" placeholder="Write your entry..."></textarea>
+        <div class="row"><button id="addJournalBtn">Add Entry</button></div>
+        <ul id="journalList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="shop" class="page">
+      <h2>Cosmetic Shop</h2>
+      <div id="shopGrid" class="grid"></div>
+    </section>
+
+    <section id="settings" class="page">
+      <h2>Settings</h2>
+      <div class="card">
+        <label>Set a reminder (local while app is open)</label>
+        <input type="datetime-local" id="reminderTime">
+        <input id="reminderLabel" placeholder="What is the reminder for?">
+        <div class="row"><button id="setReminderBtn">Set Reminder</button></div>
+        <ul id="reminderList" class="list"></ul>
+      </div>
+      <div class="card">
+        <label>Install:</label>
+        <p class="muted">Tap the browser menu → Add to Home Screen to install this PWA.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Planner — Free • All features unlocked</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
